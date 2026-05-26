@@ -35,35 +35,35 @@ export default async function FeedbackPage() {
   });
   return (
     <>
-      <div className="space-y-6">
+      <div className="space-y-4 sm:space-y-6">
         <GradientHeader
           title="Community Feedback"
           subtitle="Explore, vote, and contribute to the features that matter most. Your voice shapes our product's future."
         >
-          <div className="flex gap-4 justify-center pt-4">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center pt-4">
             <Button
               size="lg"
               
-              className="bg-white rounded-xl text-blue-600 hover:bg-gray-100 "
+              className="bg-white rounded-lg sm:rounded-xl text-blue-600 hover:bg-gray-100 w-full sm:w-auto text-sm sm:text-base"
             >
-              <Link href="/feedback/new" className="flex gap-2 items-center w-full h-full">
-                <PlusIcon className="ml-2 h-4 w-4" />
+              <Link href="/feedback/new" className="flex gap-2 items-center justify-center w-full h-full">
+                <PlusIcon className="h-4 w-4" />
                 New Feedback
               </Link>
             </Button>
             <Button
               size="lg"
-              className="bg-white rounded-xl text-black hover:bg-gray-100"
+              className="bg-white rounded-lg sm:rounded-xl text-black hover:bg-gray-100 w-full sm:w-auto text-sm sm:text-base"
             >
-              <Link href="/roadmap" className="flex gap-2 items-center w-full h-full">
-                <Map className="ml-2 h-4 w-4" />
+              <Link href="/roadmap" className="flex gap-2 items-center justify-center w-full h-full">
+                <Map className="h-4 w-4" />
                 View Roadmap
               </Link>
             </Button>
           </div>
         </GradientHeader>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-6">
           {/* Sidebar */}
           <div className="lg:col-span-1 space-y-6">
             <Card>

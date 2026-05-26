@@ -11,44 +11,44 @@ export default function Navbar() {
   return (
     <nav className="border-b bg-background">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-2 sm:gap-6">
           <Link href="/">
             <div className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-linear-to-r from-blue-500 to-purple-500 flex items-center justify-center">
+              <div className="h-8 w-8 rounded-lg bg-linear-to-r from-blue-500 to-purple-500 flex items-center justify-center flex-shrink-0">
                 <Sparkle className="h-4 w-4 text-white" />
               </div>
-              <span className="text-xl font-bold">Feedback Fusion</span>
+              <span className="text-sm sm:text-xl font-bold hidden xs:inline">Feedback Fusion</span>
             </div>
           </Link>
           <Link
             href="/roadmap"
-            className="text-sm hover:text-primary flex items-center gap-1"
+            className="text-xs sm:text-sm hover:text-primary flex items-center gap-1"
           >
-            <Map className="h-4 w-4" />
-            Roadmap
+            <Map className="h-4 w-4 flex-shrink-0" />
+            <span className="hidden sm:inline">Roadmap</span>
           </Link>
           <Link
             href="/feedback"
-            className="text-sm hover:text-primary flex items-center gap-1"
+            className="text-xs sm:text-sm hover:text-primary flex items-center gap-1"
           >
-            <MessageSquare className="h-4 w-4" />
-            Feedback
+            <MessageSquare className="h-4 w-4 flex-shrink-0" />
+            <span className="hidden sm:inline">Feedback</span>
           </Link>
           {/* Admin Link*/}
           {isSignedIn && (
             <Link
               href="/admin"
-              className="text-sm hover:text-primary transition-colors flex items-center gap-1"
+              className="text-xs sm:text-sm hover:text-primary transition-colors flex items-center gap-1"
             >
-              <Shield className="h-4 w-4" />
-              Admin
+              <Shield className="h-4 w-4 flex-shrink-0" />
+              <span className="hidden sm:inline">Admin</span>
             </Link>
           )}
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           <ThemeToggle />
           {!isSignedIn ? (
-            <Button className="rounded-xl">
+            <Button className="rounded-xl text-xs sm:text-sm px-2 sm:px-4 h-9 sm:h-10">
               <Link href="/sign-in">Sign In</Link>
             </Button>
           ) : (

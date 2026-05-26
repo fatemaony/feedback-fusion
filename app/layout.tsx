@@ -13,6 +13,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Feedback Fusion - Public Roadmap",
   description: "A platform for users to suggest and vote on features",
+  viewport: "width=device-width, initial-scale=1.0",
 };
 
 export default async function RootLayout({
@@ -34,7 +35,7 @@ export default async function RootLayout({
             {/* Navbar */}
             <Navbar />
             {/* Main section */}
-            <main className="flex-1 container mx-auto px-4 py-8">
+            <main className="flex-1 container mx-auto px-3 sm:px-4 py-6 sm:py-8">
               {children}
             </main>
             {/* Footer */}

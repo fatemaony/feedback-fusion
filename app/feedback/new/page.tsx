@@ -81,64 +81,65 @@ export default function NewFeedbackPage() {
     }
   }, [state.success, router]);
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon">
+    <div className="max-w-2xl mx-auto space-y-4 sm:space-y-6">
+      <div className="flex items-start sm:items-center gap-2 flex-col sm:flex-row">
+        <Button variant="ghost" size="icon" className="h-9 w-9">
           <Link href="/feedback">
             <ArrowLeft className="h-4 w-4" />
           </Link>
         </Button>
-        <h1 className="text-3xl font-bold"> Share your feedback</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold">Share your feedback</h1>
       </div>
       <Card>
         <CardHeader>
-          <CardTitle>New Feedback</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-lg sm:text-xl">New Feedback</CardTitle>
+          <CardDescription className="text-sm">
             Share your idea with the community. Be specific about what you'd
             like to see.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form action={action} className="space-y-6">
+          <form action={action} className="space-y-4 sm:space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="title">Title</Label>
+              <Label htmlFor="title" className="text-sm">Title</Label>
               <Input
                 id="title"
                 name="title"
                 placeholder="What would you like to see ?"
+                className="text-sm"
                 required
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="category">Category</Label>
+              <Label htmlFor="category" className="text-sm">Category</Label>
               <select
                 id="category"
                 name="category"
-                className="w-full px-3 py-2 border rounded-md bg-background"
+                className="w-full px-3 py-2 text-sm border rounded-md bg-background"
                 defaultValue={CATEGORIES_TYPES[0]}
               >
                 {CATEGORIES_TYPES.map((category) => (
                   <option key={category} value={category}>
-                    {" "}
                     {category}
                   </option>
                 ))}
               </select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="description">Description</Label>
+              <Label htmlFor="description" className="text-sm">Description</Label>
               <Textarea
                 id="description"
                 name="description"
                 placeholder="Describe your idea in detail..."
+                className="text-sm"
                 required
               />
             </div>
-            <div className="flex gap-4">
-              <Button className="rounded-xl" type="submit" disabled={isPending}>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button className="rounded-xl text-sm" type="submit" disabled={isPending}>
                 {isPending ? "Submitting" : "Submit Feedback"}
               </Button>
-              <Button className="rounded-xl" type="button" variant="outline">
+              <Button className="rounded-xl text-sm" type="button" variant="outline">
                 <Link href="/feedback">Cancel</Link>
               </Button>
             </div>

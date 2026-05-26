@@ -80,19 +80,19 @@ export default function FeedbackList({
     }
   };
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 sm:space-y-4">
       {posts.map((post) => (
         <Card
           key={post.id}
           className="hover:shadow-md transition-shadow border"
         >
-          <CardHeader>
-            <div className="flex items-start justify-between gap-2">
+          <CardHeader className="pb-3 sm:pb-4">
+            <div className="flex items-start justify-between gap-2 sm:gap-3">
               <div className="flex-1 min-w-0">
-                <CardTitle className="text-lg">{post.title}</CardTitle>
-                <CardDescription className="flex items-center gap-1.5 mt-1">
-                  <User className="h-3 w-3" />
-                  {post.author.name}
+                <CardTitle className="text-base sm:text-lg line-clamp-2">{post.title}</CardTitle>
+                <CardDescription className="flex flex-wrap items-center gap-1 mt-1 text-xs sm:text-sm">
+                  <User className="h-3 w-3 flex-shrink-0" />
+                  <span className="truncate">{post.author.name}</span>
                   <span>|</span>
                   <span className="whitespace-nowrap">
                     {formatDistanceToNow(new Date(post.createdAt), {
@@ -101,7 +101,7 @@ export default function FeedbackList({
                   </span>
                 </CardDescription>
               </div>
-              <div className="flex gap-1.5">
+              <div className="flex gap-1 flex-wrap justify-end flex-shrink-0">
                 {/* Status Badge */}
                 {(() => {
                   const statusGroup =
@@ -111,10 +111,10 @@ export default function FeedbackList({
 
                   return (
                     <Badge
-                      className={`${statusGroup.countColor} border ${statusGroup.color} px-2 flex items-center gap-1`}
+                      className={`${statusGroup.countColor} border ${statusGroup.color} px-2 flex items-center gap-1 text-xs`}
                     >
                       <StatusIcon className="h-3 w-3" />
-                      {statusGroup.title}
+                      <span className="hidden sm:inline">{statusGroup.title}</span>
                     </Badge>
                   );
                 })()}
@@ -129,24 +129,24 @@ export default function FeedbackList({
                       className={`text-xs ${design.border} ${design.text} flex items-center gap-1`}
                     >
                       <Icon className="h-3 w-3" />
-                      {post.category}
+                      <span className="hidden sm:inline">{post.category}</span>
                     </Badge>
                   );
                 })()}
               </div>
             </div>
           </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground mb-3">{post.description}</p>
-            <div className="flex items-center justify-between">
+          <CardContent className="pb-3 sm:pb-4">
+            <p className="text-xs sm:text-sm text-muted-foreground mb-3 line-clamp-2">{post.description}</p>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => handleVote(post.id)}
-                className="gap-2 rounded-xl"
+                className="gap-2 rounded-xl text-xs sm:text-sm w-full sm:w-auto"
               >
                 <ThumbsUp
-                  className={`h-4 w-4 ${
+                  className={`h-4 w-4 flex-shrink-0 ${
                     post.votes.some((v: any) => v.userId === userId)
                       ? "fill-current"
                       : ""
@@ -154,9 +154,9 @@ export default function FeedbackList({
                 />
                 {post.votes.length} Votes
               </Button>
-              <div className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors">
-                <MessageSquare className="h-4 w-4" />
-                Comment
+              <div className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1 transition-colors cursor-pointer">
+                <MessageSquare className="h-4 w-4 flex-shrink-0" />
+                <span className="hidden sm:inline">Comment</span>
               </div>
             </div>
           </CardContent>

@@ -80,7 +80,7 @@ export default function FeedbackList({
     }
   };
   return (
-    <div className="space-y-3 sm:space-y-4">
+    <div className="space-y-3  sm:space-y-4">
       {posts.map((post) => (
         <Card
           key={post.id}
@@ -138,12 +138,12 @@ export default function FeedbackList({
           </CardHeader>
           <CardContent className="pb-3 sm:pb-4">
             <p className="text-xs sm:text-sm text-muted-foreground mb-3 line-clamp-2">{post.description}</p>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
+            <div className="flex flex-row items-center justify-between gap-2 sm:gap-4">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => handleVote(post.id)}
-                className="gap-2 rounded-xl text-xs sm:text-sm w-full sm:w-auto"
+                className="gap-2 rounded-xl text-xs sm:text-sm"
               >
                 <ThumbsUp
                   className={`h-4 w-4 flex-shrink-0 ${

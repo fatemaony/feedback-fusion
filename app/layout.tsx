@@ -11,7 +11,7 @@ import { syncCurrentUser } from "@/lib/sync-user";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Feedback Fusion - Public Roadmap",
+  title: "Feedback Fusion",
   description: "A platform for users to suggest and vote on features",
   viewport: "width=device-width, initial-scale=1.0",
 };

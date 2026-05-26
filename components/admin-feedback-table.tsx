@@ -147,9 +147,11 @@ export default function AdminFeedbackTable({ posts }: { posts: any[] }) {
                       <>
                         <Select
                           value={currentStatus}
-                          onValueChange={(value) =>
-                            handleStatusChange(post.id, value)
-                          }
+                          onValueChange={(value) => {
+                            if (value) {
+                              handleStatusChange(post.id, value);
+                            }
+                          }}
                         >
                           <SelectTrigger className="w-[140px]">
                             <SelectValue>

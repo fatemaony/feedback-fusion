@@ -16,6 +16,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect } from "react";
 import { toast } from "sonner";
+import { useUser } from "@clerk/nextjs";
 
 // Server action function
 async function submitFeedback(
@@ -64,10 +65,19 @@ async function submitFeedback(
 
 export default function NewFeedbackPage() {
   const router = useRouter();
+  const { isLoaded, isSignedIn } = useUser();
   const [state, action, isPending] = useActionState(submitFeedback, {
     success: false,
     error: "",
   });
+
+  // Check authentication and redirect if not logged in
+  useEffect(() => {
+    if (isLoaded && !isSignedIn) {
+      toast.error("Please login first to submit feedback");
+      router.push("/sign-in");
+    }
+  }, [isLoaded, isSignedIn, router]);
 
   // Redirect on success
   useEffect(() => {

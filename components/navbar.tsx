@@ -4,9 +4,29 @@ import Link from "next/link";
 import ThemeToggle from "./theme-toggle";
 import { UserButton, useAuth } from "@clerk/nextjs";
 import { Button } from "./ui/button";
+import { useEffect, useState } from "react";
 
 export default function Navbar() {
   const { isSignedIn } = useAuth();
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const checkAdminStatus = async () => {
+      try {
+        const response = await fetch("/api/check-admin");
+        const data = await response.json();
+        setIsAdmin(data.isAdmin);
+      } catch (error) {
+        console.error("Error checking admin status:", error);
+        setIsAdmin(false);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    checkAdminStatus();
+  }, []);
 
   return (
     <nav className="border-b bg-background">
@@ -35,7 +55,7 @@ export default function Navbar() {
             <span className="hidden sm:inline">Feedback</span>
           </Link>
           {/* Admin Link*/}
-          {isSignedIn && (
+          {isAdmin && (
             <Link
               href="/admin"
               className="text-xs sm:text-sm hover:text-primary transition-colors flex items-center gap-1"
